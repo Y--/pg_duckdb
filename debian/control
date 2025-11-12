@@ -3,6 +3,7 @@ Section: database
 Priority: optional
 Maintainer: DuckDB Foundation <info@duckdb.org>
 Build-Depends: debhelper-compat (= 13),
+               postgresql-common,
                postgresql-server-dev-14,
                postgresql-server-dev-15,
                postgresql-server-dev-16,
@@ -27,6 +28,7 @@ Build-Depends: debhelper-compat (= 13),
                libstdc++-12-dev,
                ninja-build,
                libcurl4-openssl-dev,
+               liblz4-dev,
                git,
                ca-certificates
 Standards-Version: 4.6.2

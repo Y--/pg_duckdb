@@ -29,9 +29,13 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      - name: Add PostgreSQL APT repository
+      - name: Install postgresql-common (needed for debhelper addon)
         run: |
           sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends postgresql-common
+
+      - name: Add PostgreSQL APT repository
+        run: |
           sudo apt-get install -y --no-install-recommends ca-certificates gnupg2 wget lsb-release
           wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /usr/share/keyrings/postgresql.gpg
           echo "deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
@@ -66,6 +70,7 @@ jobs:
             libstdc++-12-dev \
             ninja-build \
             libcurl4-openssl-dev \
+            liblz4-dev \
             git \
             ca-certificates
 
